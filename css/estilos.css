@@ -1,0 +1,409 @@
+
+/* PASO 1: COLORES */
+
+:root {
+    --primario: #123d2b;
+    --fondo: #113f1f;
+    --tarjeta: #236648;
+    --borde: #a8d5b5;
+    --texto: #ffffff;
+}
+
+/* PASO 2: CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: var(--fondo);
+    color: var(--texto);
+    margin: 0;
+    padding: 0;
+}
+
+/* PASO 3: CABECERA */
+
+.cabecera {
+    background-color: var(--primario);
+    color: var(--texto);
+    padding: 40px 20px;
+    text-align: center;
+    border-bottom: 3px solid var(--borde);
+}
+
+.cabecera h1 {
+    margin-bottom: 10px;
+}
+
+/* PASO 4: TARJETAS */
+
+.tarjeta {
+    max-width: 750px;
+    margin: 35px auto;
+    padding: 30px;
+    background-color: var(--tarjeta);
+    border: 2px solid var(--borde);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* PASO 5: FOTOGRAFÍA */
+
+.foto {
+    width: 190px;
+    height: 190px;
+    object-fit: cover;
+    border: 5px solid var(--borde);
+    border-radius: 8px;
+    padding: 4px;
+    transition: transform 0.3s ease;
+}
+
+/* Efecto al pasar el mouse */
+
+.foto:hover {
+    transform: scale(1.05);
+}
+
+/* PASO 6: TÍTULOS Y TEXTOS */
+
+.tarjeta h2 {
+    color: var(--texto);
+    margin-top: 20px;
+}
+
+.tarjeta h3 {
+    color: var(--borde);
+}
+
+.tarjeta p {
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* PASO 7: HABILIDADES */
+
+.habilidades {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.habilidad {
+    background-color: var(--primario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.habilidad p {
+    font-size: 14px;
+}
+
+/* PASO 8: BOTONES */
+
+.boton {
+    display: inline-block;
+    background-color: var(--primario);
+    color: var(--texto);
+    padding: 10px 20px;
+    margin-top: 15px;
+    border: 2px solid var(--borde);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: var(--borde);
+    color: var(--primario);
+}
+
+/* PASO 9: TABLA DE ESTUDIOS */
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabla th,
+.tabla td {
+    border: 1px solid var(--borde);
+    padding: 12px;
+    text-align: center;
+}
+
+.tabla th {
+    background-color: var(--primario);
+    color: var(--texto);
+}
+
+.tabla td {
+    background-color: var(--tarjeta);
+    color: var(--texto);
+}
+
+/* PASO 10: CERTIFICADOS */
+
+.subtitulo-seccion {
+    margin-top: 35px;
+}
+
+.certificados {
+    background-color: var(--primario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.certificados p {
+    border-bottom: 1px solid var(--borde);
+    padding: 8px;
+    margin: 5px;
+}
+
+/* PASO 11: FORMULARIO DE CONTACTO */
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.formulario label {
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.formulario input,
+.formulario textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--borde);
+    border-radius: 8px;
+    background-color: var(--fondo);
+    color: var(--texto);
+    font-family: inherit;
+    text-align: center;
+}
+
+.formulario input::placeholder,
+.formulario textarea::placeholder {
+    color: #c6d9cc;
+}
+
+.formulario button {
+    align-self: center;
+}
+
+/* PASO 12: PIE DE PÁGINA */
+
+.pie {
+    background-color: var(--primario);
+    color: var(--texto);
+    padding: 25px;
+    text-align: center;
+    border-top: 3px solid var(--borde);
+}
+
+/* PASO 13: MENÚ CON FLEXBOX */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.menu a {
+    color: var(--texto);
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+
+    /* Transición de los enlaces */
+    transition: color 0.3s ease,
+                background-color 0.3s ease;
+}
+
+/* Efecto hover del menú */
+
+.menu a:hover {
+    color: var(--primario);
+    background-color: var(--borde);
+}
+
+/* PASO 14: FILA DE SERVICIOS FLEXBOX */
+
+.fila-servicios {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.servicio {
+    flex: 1 1 220px;
+    background-color: var(--primario);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+    padding: 15px;
+    text-align: center;
+}
+
+.servicio p {
+    font-size: 14px;
+}
+
+/* PASO 15: BOTÓN VOLVER ARRIBA */
+
+.volver-arriba {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    background-color: var(--primario);
+    color: var(--texto);
+    border: 1px solid var(--borde);
+    border-radius: 100%;
+    text-decoration: none;
+}
+
+/* PASO 16: GALERÍA DE PROYECTOS */
+
+.galeria {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+.proyecto {
+    background-color: var(--fondo);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.proyecto img {
+    display: block;
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+}
+
+.proyecto h3,
+.proyecto p {
+    padding: 0 1rem;
+}
+
+/* PASO 17: DISEÑO PARA TABLETS */
+
+@media (min-width: 600px) {
+    .galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* PASO 18: DISEÑO PARA COMPUTADORAS */
+
+@media (min-width: 900px) {
+
+    main {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        max-width: 1100px;
+        margin: 2.5rem auto;
+        padding: 0 1.5rem;
+    }
+
+    .tarjeta {
+        width: auto;
+        max-width: none;
+        margin: 0;
+    }
+
+    #inicio,
+    #proyectos {
+        grid-column: span 2;
+    }
+
+    .galeria {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* PASO 19: DISEÑO PARA CELULARES */
+
+@media (max-width: 700px) {
+
+    .tarjeta {
+        margin: 20px 12px;
+        padding: 20px;
+    }
+
+    .habilidades {
+        grid-template-columns: 1fr;
+    }
+
+    .fila-servicios {
+        flex-direction: column;
+    }
+
+    .menu {
+        gap: 8px;
+    }
+
+    .menu a {
+        padding: 8px 10px;
+    }
+
+    .tabla {
+        font-size: 12px;
+    }
+
+    .tabla th,
+    .tabla td {
+        padding: 7px;
+    }
+
+    .foto {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+/* PASO 20: AJUSTES PARA PANTALLAS PEQUEÑAS */
+
+@media (max-width: 599px) {
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .cabecera {
+        padding: 2rem 1rem;
+    }
+
+    .tarjeta {
+        padding: 1.25rem;
+    }
+}
