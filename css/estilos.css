@@ -1,15 +1,38 @@
-
-/* PASO 1: COLORES */
+/* 1. COLORES - MODO CLARO */
 
 :root {
-    --primario: #123d2b;
-    --fondo: #113f1f;
-    --tarjeta: #236648;
-    --borde: #a8d5b5;
-    --texto: #ffffff;
+    --fondo: #f3f7f4;
+    --superficie: #ffffff;
+    --suave: #e8f0eb;
+    --borde: #d2e0d7;
+    --texto: #17261f;
+    --texto-suave: #55695e;
+    --primario: #1c5a44;
+    --primario-hover: #144535;
+    --acento: #2f8a67;
+    --sobre-primario: #ffffff;
+    --cabecera: #164b38;
+    --sombra: 0 2px 12px rgba(22, 50, 38, 0.08);
 }
 
-/* PASO 2: CONFIGURACIÓN GENERAL */
+/* COLORES - MODO OSCURO (solo cambian las variables) */
+
+body.oscuro {
+    --fondo: #0e1613;
+    --superficie: #15211c;
+    --suave: #111c17;
+    --borde: #2a4237;
+    --texto: #e7f0ea;
+    --texto-suave: #9db4a7;
+    --primario: #4fbf94;
+    --primario-hover: #6fd0a9;
+    --acento: #4fbf94;
+    --sobre-primario: #0b1410;
+    --cabecera: #0a120f;
+    --sombra: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+/* 2. CONFIGURACIÓN GENERAL */
 
 * {
     box-sizing: border-box;
@@ -17,261 +40,413 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
 }
 
 body {
-    font-family: "Segoe UI", sans-serif;
+    font-family: "Segoe UI", system-ui, sans-serif;
     background-color: var(--fondo);
     color: var(--texto);
+    margin: 0;
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.contenedor {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.oculto {
+    display: none;
+}
+
+/* 3. CABECERA Y MENÚ */
+
+.cabecera {
+    background-color: var(--cabecera);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+}
+
+.logo {
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.menu a {
+    color: #d5e5db;
+    text-decoration: none;
+    padding: 0.45rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.menu a:hover {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+.btn-modo {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 6px;
+    padding: 0.45rem 0.9rem;
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-modo:hover {
+    background-color: #ffffff;
+    color: var(--cabecera);
+}
+
+/* 4. PRESENTACIÓN (HERO) */
+
+.hero {
+    padding: 4rem 0 3.5rem;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.foto {
+    width: 240px;
+    height: 240px;
+    object-fit: cover;
+    border: 3px solid var(--acento);
+    border-radius: 16px;
+    box-shadow: var(--sombra);
+    transition: transform 0.3s ease;
+}
+
+.foto:hover {
+    transform: scale(1.04);
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+}
+
+.rol {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--primario);
+    margin: 0 0 0.8rem;
+}
+
+.saludo {
+    color: var(--texto-suave);
+    margin: 0 0 1rem;
+}
+
+.hero-texto p {
+    margin-top: 0;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+}
+
+/* 5. BLOQUES DE SECCIÓN */
+
+.bloque {
+    padding: 3.5rem 0;
+}
+
+.bloque-alt {
+    background-color: var(--suave);
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
+}
+
+.encabezado {
+    max-width: 640px;
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--primario);
+    margin: 0 0 0.5rem;
+}
+
+.encabezado h2 {
+    font-size: 1.9rem;
+    margin: 0 0 0.5rem;
+}
+
+.encabezado p:last-child {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+/* 6. REJILLAS */
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+/* 7. PANELES (tarjetas) */
+
+.panel {
+    background-color: var(--superficie);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--sombra);
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.panel h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.6rem;
+}
+
+.panel p {
+    color: var(--texto-suave);
+    margin: 0;
+}
+
+/* Etiquetas de habilidades */
+
+.etiquetas {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.etiquetas li {
+    background-color: var(--suave);
+    border: 1px solid var(--borde);
+    border-radius: 999px;
+    padding: 0.25rem 0.85rem;
+    font-size: 0.9rem;
+}
+
+/* Servicios */
+
+.servicio {
+    border-top: 3px solid var(--primario);
+}
+
+.servicio:hover,
+.proyecto:hover {
+    transform: translateY(-4px);
+    border-color: var(--primario);
+}
+
+/* Línea de tiempo (estudios) */
+
+.linea-tiempo {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0 0 0 1.25rem;
+    border-left: 2px solid var(--borde);
+}
+
+.linea-tiempo li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 1.5rem 1rem;
+}
+
+.linea-tiempo li:last-child {
+    padding-bottom: 0;
+}
+
+.linea-tiempo li::before {
+    content: "";
+    position: absolute;
+    left: -1.7rem;
+    top: 0.3rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background-color: var(--primario);
+}
+
+.anio {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--primario);
+}
+
+.institucion {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+}
+
+/* Certificados */
+
+.lista-certs {
+    list-style: none;
     margin: 0;
     padding: 0;
 }
 
-/* PASO 3: CABECERA */
-
-.cabecera {
-    background-color: var(--primario);
-    color: var(--texto);
-    padding: 40px 20px;
-    text-align: center;
-    border-bottom: 3px solid var(--borde);
+.lista-certs li {
+    padding: 0.65rem 0;
+    border-bottom: 1px solid var(--borde);
 }
 
-.cabecera h1 {
-    margin-bottom: 10px;
+.lista-certs li:first-child {
+    padding-top: 0;
 }
 
-/* PASO 4: TARJETAS */
-
-.tarjeta {
-    max-width: 750px;
-    margin: 35px auto;
-    padding: 30px;
-    background-color: var(--tarjeta);
-    border: 2px solid var(--borde);
-    border-radius: 12px;
-    text-align: center;
+.lista-certs li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
 }
 
-/* PASO 5: FOTOGRAFÍA */
+/* Proyectos */
 
-.foto {
-    width: 190px;
-    height: 190px;
+.proyecto {
+    padding: 0;
+    overflow: hidden;
+}
+
+.proyecto img {
+    display: block;
+    width: 100%;
+    height: 170px;
     object-fit: cover;
-    border: 5px solid var(--borde);
-    border-radius: 8px;
-    padding: 4px;
-    transition: transform 0.3s ease;
 }
 
-/* Efecto al pasar el mouse */
-
-.foto:hover {
-    transform: scale(1.05);
+.proyecto-cuerpo {
+    padding: 1.25rem 1.5rem 1.5rem;
 }
 
-/* PASO 6: TÍTULOS Y TEXTOS */
-
-.tarjeta h2 {
-    color: var(--texto);
-    margin-top: 20px;
-}
-
-.tarjeta h3 {
-    color: var(--borde);
-}
-
-.tarjeta p {
-    line-height: 1.8;
-    text-align: center;
-}
-
-/* PASO 7: HABILIDADES */
-
-.habilidades {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.habilidad {
-    background-color: var(--primario);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 15px;
-}
-
-.habilidad p {
-    font-size: 14px;
-}
-
-/* PASO 8: BOTONES */
+/* 8. BOTONES */
 
 .boton {
     display: inline-block;
     background-color: var(--primario);
-    color: var(--texto);
-    padding: 10px 20px;
-    margin-top: 15px;
-    border: 2px solid var(--borde);
+    color: var(--sobre-primario);
+    border: 2px solid var(--primario);
     border-radius: 8px;
+    padding: 0.7rem 1.4rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
     text-decoration: none;
-    font-weight: bold;
     cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 .boton:hover {
-    background-color: var(--borde);
+    background-color: var(--primario-hover);
+    border-color: var(--primario-hover);
+}
+
+.boton-secundario {
+    background-color: transparent;
     color: var(--primario);
 }
 
-/* PASO 9: TABLA DE ESTUDIOS */
-
-.tabla {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-}
-
-.tabla th,
-.tabla td {
-    border: 1px solid var(--borde);
-    padding: 12px;
-    text-align: center;
-}
-
-.tabla th {
+.boton-secundario:hover {
     background-color: var(--primario);
-    color: var(--texto);
+    border-color: var(--primario);
+    color: var(--sobre-primario);
 }
 
-.tabla td {
-    background-color: var(--tarjeta);
-    color: var(--texto);
-}
-
-/* PASO 10: CERTIFICADOS */
-
-.subtitulo-seccion {
-    margin-top: 35px;
-}
-
-.certificados {
-    background-color: var(--primario);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 15px;
-    margin-top: 15px;
-}
-
-.certificados p {
-    border-bottom: 1px solid var(--borde);
-    padding: 8px;
-    margin: 5px;
-}
-
-/* PASO 11: FORMULARIO DE CONTACTO */
+/* 9. FORMULARIO */
 
 .formulario {
     display: flex;
     flex-direction: column;
-    text-align: center;
-    gap: 10px;
-    margin-top: 20px;
+    gap: 0.5rem;
+    max-width: 680px;
 }
 
 .formulario label {
-    font-weight: bold;
-    margin-top: 8px;
+    font-weight: 600;
+    margin-top: 0.5rem;
 }
 
 .formulario input,
 .formulario textarea {
     width: 100%;
-    padding: 12px;
-    border: 2px solid var(--borde);
+    padding: 0.75rem 0.9rem;
+    border: 1px solid var(--borde);
     border-radius: 8px;
     background-color: var(--fondo);
     color: var(--texto);
     font-family: inherit;
-    text-align: center;
+    font-size: 1rem;
+}
+
+.formulario input:focus,
+.formulario textarea:focus {
+    outline: 2px solid var(--primario);
+    outline-offset: 1px;
 }
 
 .formulario input::placeholder,
 .formulario textarea::placeholder {
-    color: #c6d9cc;
+    color: var(--texto-suave);
 }
 
-.formulario button {
-    align-self: center;
+.formulario .boton {
+    align-self: flex-start;
+    margin-top: 1rem;
 }
 
-/* PASO 12: PIE DE PÁGINA */
+/* 10. PIE DE PÁGINA */
 
 .pie {
-    background-color: var(--primario);
-    color: var(--texto);
-    padding: 25px;
-    text-align: center;
-    border-top: 3px solid var(--borde);
-}
-
-/* PASO 13: MENÚ CON FLEXBOX */
-
-.menu {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.menu a {
-    color: var(--texto);
-    text-decoration: none;
-    padding: 10px 15px;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-
-    /* Transición de los enlaces */
-    transition: color 0.3s ease,
-                background-color 0.3s ease;
-}
-
-/* Efecto hover del menú */
-
-.menu a:hover {
-    color: var(--primario);
-    background-color: var(--borde);
-}
-
-/* PASO 14: FILA DE SERVICIOS FLEXBOX */
-
-.fila-servicios {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 25px;
-}
-
-.servicio {
-    flex: 1 1 220px;
-    background-color: var(--primario);
-    border: 1px solid var(--borde);
-    border-radius: 10px;
-    padding: 15px;
+    background-color: var(--cabecera);
+    color: #cfe0d6;
+    padding: 2rem 0;
     text-align: center;
 }
 
-.servicio p {
-    font-size: 14px;
+.pie p {
+    margin: 0.25rem 0;
 }
 
-/* PASO 15: BOTÓN VOLVER ARRIBA */
+/* 11. BOTÓN VOLVER ARRIBA */
 
 .volver-arriba {
     position: fixed;
@@ -282,128 +457,77 @@ body {
     display: grid;
     place-items: center;
     background-color: var(--primario);
-    color: var(--texto);
-    border: 1px solid var(--borde);
-    border-radius: 100%;
+    color: var(--sobre-primario);
+    border-radius: 50%;
     text-decoration: none;
+    font-weight: 700;
+    box-shadow: var(--sombra);
+    z-index: 10;
 }
 
-/* PASO 16: GALERÍA DE PROYECTOS */
-
-.galeria {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-}
-
-.proyecto {
-    background-color: var(--fondo);
-    border-radius: 12px;
-    overflow: hidden;
-}
-
-.proyecto img {
-    display: block;
-    width: 100%;
-    height: 160px;
-    object-fit: cover;
-}
-
-.proyecto h3,
-.proyecto p {
-    padding: 0 1rem;
-}
-
-/* PASO 17: DISEÑO PARA TABLETS */
+/* 12. TABLETS (600px en adelante) */
 
 @media (min-width: 600px) {
-    .galeria {
+    .grid-2,
+    .grid-3,
+    .grid-4 {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* PASO 18: DISEÑO PARA COMPUTADORAS */
+/* 13. COMPUTADORAS (900px en adelante) */
 
 @media (min-width: 900px) {
-
-    main {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        max-width: 1100px;
-        margin: 2.5rem auto;
-        padding: 0 1.5rem;
-    }
-
-    .tarjeta {
-        width: auto;
-        max-width: none;
-        margin: 0;
-    }
-
-    #inicio,
-    #proyectos {
-        grid-column: span 2;
-    }
-
-    .galeria {
+    .grid-3 {
         grid-template-columns: repeat(3, 1fr);
     }
-}
 
-/* PASO 19: DISEÑO PARA CELULARES */
-
-@media (max-width: 700px) {
-
-    .tarjeta {
-        margin: 20px 12px;
-        padding: 20px;
-    }
-
-    .habilidades {
-        grid-template-columns: 1fr;
-    }
-
-    .fila-servicios {
-        flex-direction: column;
-    }
-
-    .menu {
-        gap: 8px;
-    }
-
-    .menu a {
-        padding: 8px 10px;
-    }
-
-    .tabla {
-        font-size: 12px;
-    }
-
-    .tabla th,
-    .tabla td {
-        padding: 7px;
-    }
-
-    .foto {
-        width: 160px;
-        height: 160px;
-    }
-}
-
-/* PASO 20: AJUSTES PARA PANTALLAS PEQUEÑAS */
-
-@media (max-width: 599px) {
-
-    h1 {
-        font-size: 2rem;
+    .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
     }
 
     .cabecera {
-        padding: 2rem 1rem;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+    }
+}
+
+/* 14. CELULARES (700px o menos) */
+
+@media (max-width: 700px) {
+    .barra {
+        justify-content: center;
     }
 
-    .tarjeta {
-        padding: 1.25rem;
+    .menu {
+        justify-content: center;
+    }
+
+    .hero {
+        padding: 2.5rem 0;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+    }
+
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+
+    .acciones {
+        justify-content: center;
+    }
+
+    .bloque {
+        padding: 2.5rem 0;
+    }
+
+    .foto {
+        width: 180px;
+        height: 180px;
     }
 }
