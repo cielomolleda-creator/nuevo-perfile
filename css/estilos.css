@@ -531,3 +531,8 @@ body {
         height: 180px;
     }
 }
+.total {
+    font-weight: 600;
+    color: var(--primario);
+    margin: 0 0 1.25rem;
+}
