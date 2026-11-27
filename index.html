@@ -13,7 +13,7 @@
 
     <a href="#inicio" class="volver-arriba" aria-label="Volver arriba">↑</a>
 
-    <!-- CABECERA: barra de navegación -->
+    <!-- CABECERA -->
     <header class="cabecera">
         <div class="contenedor barra">
             <a href="#inicio" class="logo">Cielo Molleda</a>
@@ -33,7 +33,7 @@
 
     <main>
 
-        <!-- BLOQUE 1: PRESENTACIÓN -->
+        <!-- PRESENTACIÓN -->
         <section class="hero" id="inicio">
             <div class="contenedor hero-grid">
 
@@ -43,7 +43,7 @@
                     <p class="eyebrow">Mi portafolio personal</p>
                     <h1>Cielo Alejandra Molleda Martinez</h1>
                     <p class="rol">Estudiante de Ingeniería de Software con Inteligencia Artificial</p>
-                    <p class="saludo" id="saludo"></p>
+                    <p class="saludo" id="saludo">Hola</p>
 
                     <p>
                         Soy una persona responsable, creativa y perseverante con mis metas.
@@ -53,7 +53,6 @@
                         crecer personal y profesionalmente.
                     </p>
 
-                    <!-- Párrafo extra que empieza oculto -->
                     <p class="extra oculto" id="texto-extra">
                         Fuera de clases me gusta practicar lo que aprendo creando páginas web
                         y pequeños programas en Python. Mi meta es especializarme en
@@ -70,7 +69,7 @@
             </div>
         </section>
 
-        <!-- BLOQUE 2: HABILIDADES -->
+        <!-- HABILIDADES (se llenan desde JS) -->
         <section class="bloque" id="habilidades">
             <div class="contenedor">
 
@@ -88,32 +87,20 @@
                     <article class="panel">
                         <h3>Habilidades técnicas</h3>
                         <p>Conocimientos básicos e introductorios que sigo ampliando.</p>
-                        <ul class="etiquetas">
-                            <li>Python</li>
-                            <li>Lógica de programación</li>
-                            <li>HTML y CSS</li>
-                            <li>Desarrollo web</li>
-                            <li>Ciberseguridad</li>
-                            <li>Redes</li>
-                        </ul>
+                        <ul class="etiquetas" id="habilidades-tecnicas"></ul>
                     </article>
 
                     <article class="panel">
                         <h3>Habilidades personales</h3>
                         <p>Las cualidades con las que trabajo y aprendo cada día.</p>
-                        <ul class="etiquetas">
-                            <li>Responsabilidad</li>
-                            <li>Creatividad</li>
-                            <li>Organización</li>
-                            <li>Trabajo en equipo</li>
-                        </ul>
+                        <ul class="etiquetas" id="habilidades-personales"></ul>
                     </article>
 
                 </div>
             </div>
         </section>
 
-        <!-- BLOQUE 3: SERVICIOS -->
+        <!-- SERVICIOS (se llenan desde JS) -->
         <section class="bloque bloque-alt" id="servicios">
             <div class="contenedor">
 
@@ -126,33 +113,12 @@
                     </p>
                 </div>
 
-                <div class="grid grid-4">
+                <div class="grid grid-3" id="servicios-lista"></div>
 
-                    <article class="panel servicio">
-                        <h3>Programación</h3>
-                        <p>Conocimientos básicos de Python y lógica de programación.</p>
-                    </article>
-
-                    <article class="panel servicio">
-                        <h3>Diseño web</h3>
-                        <p>Creación de páginas utilizando HTML y CSS.</p>
-                    </article>
-
-                    <article class="panel servicio">
-                        <h3>Ciberseguridad</h3>
-                        <p>Conocimientos introductorios de seguridad digital.</p>
-                    </article>
-
-                    <article class="panel servicio">
-                        <h3>Inteligencia artificial</h3>
-                        <p>Interés por aprender sobre nuevas herramientas de IA.</p>
-                    </article>
-
-                </div>
             </div>
         </section>
 
-        <!-- BLOQUE 4: FORMACIÓN -->
+        <!-- FORMACIÓN -->
         <section class="bloque" id="formacion">
             <div class="contenedor">
 
@@ -199,7 +165,7 @@
             </div>
         </section>
 
-        <!-- BLOQUE 5: PROYECTOS -->
+        <!-- PROYECTOS + TOTAL (se llenan desde JS) -->
         <section class="bloque bloque-alt" id="proyectos">
             <div class="contenedor">
 
@@ -209,37 +175,13 @@
                     <p>Trabajos que realicé durante mi aprendizaje.</p>
                 </div>
 
-                <div class="grid grid-3">
+                <p class="total" id="total-proyectos"></p>
+                <div class="grid grid-3" id="proyectos-lista"></div>
 
-                    <article class="panel proyecto">
-                        <img src="imagen/proyecto1.jpg.jpeg" alt="Página de un restaurante">
-                        <div class="proyecto-cuerpo">
-                            <h3>Restaurante Siete sopas</h3>
-                            <p>Página informativa con carta y contacto.</p>
-                        </div>
-                    </article>
-
-                    <article class="panel proyecto">
-                        <img src="imagen/proyecto2.jpg.jpeg" alt="Catálogo de una tienda de ropa deportiva">
-                        <div class="proyecto-cuerpo">
-                            <h3>Tienda de Ropa Deportiva</h3>
-                            <p>Catálogo de productos con tarjetas.</p>
-                        </div>
-                    </article>
-
-                    <article class="panel proyecto">
-                        <img src="imagen/proyecto3.jpg.jpeg" alt="Portafolio personal">
-                        <div class="proyecto-cuerpo">
-                            <h3>Mi portafolio</h3>
-                            <p>Este sitio, construido en el curso.</p>
-                        </div>
-                    </article>
-
-                </div>
             </div>
         </section>
 
-        <!-- BLOQUE 6: CONTACTO -->
+        <!-- CONTACTO -->
         <section class="bloque" id="contacto">
             <div class="contenedor">
 
@@ -277,7 +219,6 @@
     <footer class="pie">
         <div class="contenedor">
             <p>© <span id="anio">2026</span> - Mi portafolio personal</p>
-        
         </div>
     </footer>
 
