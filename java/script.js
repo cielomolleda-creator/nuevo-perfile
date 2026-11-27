@@ -110,3 +110,34 @@ for (const proyecto of proyectos) {
 
 document.querySelector("#total-proyectos").textContent =
     `Total de proyectos: ${proyectos.length}`;
+
+// ===== 8. GUARDAR LO ESCRITO EN EL FORMULARIO =====
+const formulario = document.querySelector(".formulario");
+const camposContacto = ["nombre", "correo", "mensaje"];
+
+for (const id of camposContacto) {
+    const campo = document.querySelector("#" + id);
+
+    // Al cargar la página: recuperar lo que se había guardado
+    const guardado = localStorage.getItem("contacto-" + id);
+    if (guardado !== null) {
+        campo.value = guardado;
+    }
+
+    // Cada vez que se escribe: guardar el texto
+    campo.addEventListener("input", function () {
+        localStorage.setItem("contacto-" + id, campo.value);
+    });
+}
+
+// Al enviar: evitar que la página se recargue y limpiar lo guardado
+formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+
+    for (const id of camposContacto) {
+        localStorage.removeItem("contacto-" + id);
+    }
+
+    formulario.reset();
+    alert("Mensaje enviado");
+});
