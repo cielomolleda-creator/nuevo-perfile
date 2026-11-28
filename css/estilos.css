@@ -536,3 +536,9 @@ body {
     color: var(--primario);
     margin: 0 0 1.25rem;
 }
+.contador {
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+    margin: 0;
+    text-align: right;
+}
