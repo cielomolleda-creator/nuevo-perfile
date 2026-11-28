@@ -111,33 +111,39 @@ for (const proyecto of proyectos) {
 document.querySelector("#total-proyectos").textContent =
     `Total de proyectos: ${proyectos.length}`;
 
-// ===== 8. GUARDAR LO ESCRITO EN EL FORMULARIO =====
+// ===== 8. RETO: GUARDAR EL BORRADOR DEL MENSAJE =====
 const formulario = document.querySelector(".formulario");
-const camposContacto = ["nombre", "correo", "mensaje"];
+const campoMensaje = document.querySelector("#mensaje");
+const contador = document.querySelector("#contador");
 
-for (const id of camposContacto) {
-    const campo = document.querySelector("#" + id);
-
-    // Al cargar la página: recuperar lo que se había guardado
-    const guardado = localStorage.getItem("contacto-" + id);
-    if (guardado !== null) {
-        campo.value = guardado;
-    }
-
-    // Cada vez que se escribe: guardar el texto
-    campo.addEventListener("input", function () {
-        localStorage.setItem("contacto-" + id, campo.value);
-    });
+function actualizarContador() {
+    contador.textContent = `${campoMensaje.value.length} caracteres`;
 }
 
-// Al enviar: evitar que la página se recargue y limpiar lo guardado
+// Al cargar la página: si hay un borrador, ponerlo en el campo
+const borrador = localStorage.getItem("borrador");
+if (borrador !== null) {
+    campoMensaje.value = borrador;
+}
+actualizarContador();
+
+// Cada vez que se escribe: guardar el borrador y actualizar el contador
+campoMensaje.addEventListener("input", function () {
+    localStorage.setItem("borrador", campoMensaje.value);
+    actualizarContador();
+});
+
+// Al enviar: si el mensaje es válido, borrar el borrador
 formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
 
-    for (const id of camposContacto) {
-        localStorage.removeItem("contacto-" + id);
+    if (campoMensaje.value.trim() === "") {
+        alert("Escribe un mensaje antes de enviar");
+        return;
     }
 
+    localStorage.removeItem("borrador");
     formulario.reset();
+    actualizarContador();
     alert("Mensaje enviado");
 });
